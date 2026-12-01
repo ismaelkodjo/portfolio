@@ -58,8 +58,9 @@ viewer: {
 L'application est chargée seulement au clic, une seule à la fois, dans un bac à sable (`sandbox`) aux droits
 limités. Elle est supprimée à la fermeture. Si l'hébergeur interdit l'affichage dans un autre site, mettez
 `embeddable: false` : le visualiseur l'explique et propose « Ouvrir dans un nouvel onglet ». C'est le cas des
-applications hébergées sur Streamlit Cloud : l'application paludisme utilise donc sa version GitHub Pages (stlite),
-qui s'affiche dans le visualiseur. Pour une application lente à démarrer, ajoutez `timeout` (en millisecondes).
+applications hébergées sur Streamlit Cloud : l'application paludisme utilise donc sa version web légère publiée
+sur GitHub Pages (`/web/`), qui s'ouvre en quelques secondes. Pour une application lente à démarrer, ajoutez
+`timeout` (en millisecondes).
 
 ## Mettre à jour le CV
 

@@ -205,7 +205,6 @@ window.TRANSLATIONS = {
         malaria: {
           title: "Surveillance du paludisme",
           type: "Application web Python",
-          viewerLoading: "Python et les données se chargent directement dans votre navigateur : le premier affichage peut prendre une à deux minutes.",
           short:
             "Une application Streamlit qui suit 22 000 consultations pour fièvre dans six districts, à partir d'un export KoboToolbox (données fictives).",
           problem:
@@ -638,7 +637,6 @@ window.TRANSLATIONS = {
         malaria: {
           title: "Malaria surveillance",
           type: "Python web app",
-          viewerLoading: "Python and the data load directly in your browser, so the first display can take one to two minutes.",
           short:
             "A Streamlit app tracking 22,000 fever consultations across six districts, built from a KoboToolbox export (fictitious data).",
           problem:

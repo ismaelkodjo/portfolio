@@ -98,15 +98,13 @@ window.SITE_CONFIG = {
       status: "live",
       image: "assets/img/projects/paludisme.webp",
       code: "https://github.com/ismaelkodjo/surveillance-paludisme",
-      demo: "https://ismaelkodjo.github.io/surveillance-paludisme/",
+      demo: "https://ismaelkodjo.github.io/surveillance-paludisme/web/",
       viewer: {
         type: "iframe",
-        // Version GitHub Pages : Streamlit tourne dans le navigateur (stlite), sans serveur.
-        url: "https://ismaelkodjo.github.io/surveillance-paludisme/",
+        // Version web légère (agrégats et Chart.js), mêmes chiffres que l'application Streamlit
+        url: "https://ismaelkodjo.github.io/surveillance-paludisme/web/",
         online: true,
-        embeddable: true,
-        // Python se charge dans le navigateur : on laisse jusqu'à 2 minutes avant d'avertir
-        timeout: 120000
+        embeddable: true
       },
       tools: ["Python", "Streamlit", "Plotly"]
     },
