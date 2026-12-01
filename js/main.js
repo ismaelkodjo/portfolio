@@ -214,7 +214,6 @@
           badgesHtml(p.tools) +
           '<div class="project-actions">' +
             exploreButton(p) +
-            linkButton(p.demo, t("projects.demo"), "out", (p.viewer ? "btn-light" : "btn-dark") + " btn-sm") +
             linkButton(p.code, t("projects.code"), "code", "btn-light btn-sm") +
           "</div></div></article>";
     }).join("");
@@ -283,7 +282,6 @@
       '<p class="mini-title">' + esc(t("projects.tools")) + "</p>" + badgesHtml(p.tools) +
       '<div class="project-actions">' +
         exploreButton(p) +
-        linkButton(p.demo, t("projects.demo"), "out", (p.viewer ? "btn-light" : "btn-dark") + " btn-sm") +
         linkButton(p.code, t("projects.code"), "code", "btn-light btn-sm") +
       "</div>";
   }
@@ -356,7 +354,6 @@
         "</ol>" +
         badgesHtml(p.tools) +
         '<div class="project-actions">' +
-          linkButton(p.demo, t("projects.demo"), "out", "btn-light btn-sm") +
           linkButton(p.code, t("projects.code"), "code", "btn-light btn-sm") +
         "</div></div>";
     }
