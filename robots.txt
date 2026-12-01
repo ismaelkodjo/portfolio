@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nanliebe-sakpani.vercel.app/sitemap.xml

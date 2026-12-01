@@ -1,0 +1,13 @@
+# Pages intermédiaires du CV (générées puis supprimées)
+tools/cv/cv-*.html
+
+# Outils locaux
+.claude/
+.vercel/
+node_modules/
+*.log
+
+# Fichiers système
+Thumbs.db
+desktop.ini
+.DS_Store
