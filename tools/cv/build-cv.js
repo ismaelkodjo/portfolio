@@ -1,5 +1,7 @@
 /*
    Génère le CV (une page HTML par langue) à partir des textes du site.
+   Mise en page classique sur une colonne, lisible par les logiciels de recrutement :
+   nom, coordonnées, puis Expérience, Projets, Formation et Autres.
    Usage : node tools/cv/build-cv.js
    Ensuite, imprimez chaque page en PDF (voir README).
 */
@@ -13,99 +15,131 @@ require(path.join(root, "js", "translations.js"));
 const C = window.SITE_CONFIG;
 const T = window.TRANSLATIONS;
 
+// Ville de chaque lieu de travail (affichée à droite)
+const CITY = {
+  "Centre hospitalier préfectoral de Gando": "Gando, Togo",
+  "Gando district hospital": "Gando, Togo",
+  "Unité de soins périphérique de Koumongou": "Koumongou, Togo",
+  "Koumongou rural health unit": "Koumongou, Togo",
+  "Centre médico-social de Legbassito": "Legbassito, Togo",
+  "Legbassito health and social center": "Legbassito, Togo"
+};
+
 const LABELS = {
   fr: {
-    profile: "Profil", experience: "Expérience professionnelle", education: "Formation",
-    skills: "Compétences", tools: "Outils", domains: "Domaines", projects: "Projets (données fictives)",
+    experience: "Expérience professionnelle",
+    projects: "Projets de démonstration (données fictives)",
+    education: "Formation",
+    other: "Autres",
+    tools: "Compétences techniques",
+    domains: "Domaines",
     languages: "Langues",
-    domainList: ["Surveillance intégrée des maladies", "Programme élargi de vaccination", "Paludisme et maladies tropicales négligées", "Qualité et nettoyage des données", "Indicateurs de santé (OMS)"]
+    portfolio: "Portfolio",
+    current: "Poste actuel",
+    domainList: "surveillance intégrée des maladies, PEV, paludisme et MTN, qualité et nettoyage des données, indicateurs de santé (OMS)",
+    langList: "français (langue maternelle), anglais"
   },
   en: {
-    profile: "Profile", experience: "Work experience", education: "Education",
-    skills: "Skills", tools: "Tools", domains: "Areas", projects: "Projects (fictitious data)",
+    experience: "Experience",
+    projects: "Demo projects (fictitious data)",
+    education: "Education",
+    other: "Other",
+    tools: "Technical skills",
+    domains: "Areas",
     languages: "Languages",
-    domainList: ["Integrated disease surveillance", "Expanded Programme on Immunization", "Malaria and neglected tropical diseases", "Data quality and cleaning", "Health indicators (WHO)"]
+    portfolio: "Portfolio",
+    current: "Current role",
+    domainList: "integrated disease surveillance, immunization (EPI), malaria and NTDs, data quality and cleaning, health indicators (WHO)",
+    langList: "French (native), English"
   }
 };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const photo = "file:///" + path.join(root, "assets", "img", "photo.jpg").replace(/\\/g, "/");
+const noFictive = (s) => s.replace(/ \((données fictives|fictitious data)\)/, "");
+
+// Ligne à deux colonnes : texte à gauche, texte à droite
+const row = (left, right, cls) => `<div class="row ${cls || ""}"><span>${left}</span><span>${right || ""}</span></div>`;
 
 function build(lang) {
   const t = T[lang], L = LABELS[lang];
+  const site = C.siteUrl ? C.siteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "") + (lang === "en" ? "/en" : "") : "";
+
   const exp = t.journey.experience.map((x) => `
-      <div class="item">
-        <p class="period">${esc(x.period)}</p>
-        <h4>${esc(x.role)}</h4>
-        ${x.place ? `<p class="place">${esc(x.place)}</p>` : ""}
-        ${x.points && x.points.length ? `<ul>${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
-      </div>`).join("");
-  const edu = t.journey.education.map((x) => `
-      <div class="item">
-        <p class="period">${esc(x.period)}</p>
-        <h4>${esc(x.title)}</h4>
-        <p class="place">${esc(x.place)}</p>
-      </div>`).join("");
+    <div class="entry">
+      ${row(`<b>${esc(x.place || x.role)}</b>`, `<b>${esc(x.period)}</b>`)}
+      ${row(x.place ? esc(x.role) : (x.current ? `<i>${esc(L.current)}</i>` : ""), esc(CITY[x.place] || ""))}
+      ${x.points && x.points.length ? `<ul>${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+    </div>`).join("");
+
   const projects = C.projects.filter((p) => !p.hidden && p.status !== "progress").map((p) => {
     const it = t.projects.items[p.id];
-    const link = p.demo || p.code;
-    return `<div class="item"><h4>${esc(it.title)} <span>${esc(it.type)}</span></h4><p>${esc(it.short.replace(/ \((données fictives|fictitious data)\)/, ""))}</p>${link ? `<p class="link">${esc(link.replace(/^https?:\/\//, ""))}</p>` : ""}</div>`;
+    const link = (p.demo || p.code || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+    return `
+    <div class="entry">
+      ${row(`<b>${esc(it.title)}</b>, ${esc(it.type)}`, esc(p.tools.slice(0, 3).join(", ")))}
+      <ul>
+        <li>${esc(noFictive(it.short))}</li>
+        <li>${esc(it.result)}</li>
+        ${link ? `<li class="link">${esc(link)}</li>` : ""}
+      </ul>
+    </div>`;
+  }).join("");
+
+  const edu = t.journey.education.map((x) => {
+    const i = x.place.lastIndexOf(", ");
+    const school = i > 0 ? x.place.slice(0, i) : x.place;
+    const city = i > 0 ? x.place.slice(i + 2) + ", Togo" : "";
+    return `
+    <div class="entry">
+      ${row(`<b>${esc(school)}</b>`, `<b>${esc(x.period)}</b>`)}
+      ${row(esc(x.title), esc(city))}
+    </div>`;
   }).join("");
 
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><title>CV ${esc(C.name)}</title>
 <style>
-  @page { size: A4; margin: 11mm 13mm 10mm; }
+  @page { size: A4; margin: 10mm 14mm 9mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 9.1pt; line-height: 1.38; color: #1c2a33; }
-  header { display: flex; gap: 18px; align-items: center; padding-bottom: 12px; border-bottom: 2px solid #0f5e63; }
-  header img { width: 82px; height: 98px; object-fit: cover; object-position: 50% 0; border-radius: 10px; }
-  h1 { margin: 0; font-size: 20pt; color: #0b3a3e; letter-spacing: -.01em; }
-  .role { margin: 2px 0 6px; font-size: 12.5pt; font-weight: 600; color: #157077; }
-  .contact { margin: 0; font-size: 8.8pt; color: #4d5d66; }
-  .cols { display: grid; grid-template-columns: 1fr 2.1fr; gap: 18px; margin-top: 11px; }
-  h3 { margin: 0 0 6px; font-size: 9pt; text-transform: uppercase; letter-spacing: .08em; color: #157077; border-bottom: 1px solid #dde6e8; padding-bottom: 3px; }
-  section { margin-bottom: 10px; }
-  .item { margin-bottom: 7px; break-inside: avoid; }
-  .period { margin: 0; font-size: 8.4pt; font-weight: 600; color: #157077; }
-  h4 { margin: 0; font-size: 10pt; color: #0b3a3e; }
-  h4 span { font-weight: 400; color: #4d5d66; font-size: 8.8pt; }
-  .place { margin: 0; color: #4d5d66; font-size: 8.8pt; }
-  ul { margin: 3px 0 0; padding-left: 14px; }
-  li { margin: 1px 0; }
-  p { margin: 2px 0; }
-  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
-  .chips span { border: 1px solid #bfe0df; background: #eff7f7; color: #0f5e63; border-radius: 10px; padding: 1px 7px; font-size: 8.4pt; font-weight: 600; }
-  .side ul { padding-left: 14px; }
-  .link { color: #157077; font-size: 8.4pt; }
+  body { margin: 0; font-family: Garamond, "EB Garamond", Georgia, "Times New Roman", serif; font-size: 10.5pt; line-height: 1.22; color: #111; }
+  h1 { margin: 0; font-size: 22pt; font-weight: 700; letter-spacing: .01em; }
+  .contact { margin: 2px 0 0; font-size: 10.5pt; }
+  .contact span { white-space: nowrap; }
+  .role { margin: 1px 0 0; font-size: 12pt; }
+  h2 { margin: 9px 0 4px; padding-bottom: 2px; border-bottom: 1px solid #111; font-size: 11.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  .entry { margin-bottom: 5px; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; gap: 16px; }
+  .row span:last-child { text-align: right; white-space: nowrap; }
+  ul { margin: 2px 0 0; padding-left: 22px; }
+  li { margin: 0; }
+  .link { list-style: none; margin-left: -2px; color: #333; font-size: 10pt; }
+  .other li { margin-bottom: 1px; }
 </style></head>
 <body>
-  <header>
-    <img src="${photo}" alt="">
-    <div>
-      <h1>${esc(C.name)}</h1>
-      <p class="role">${esc(t.hero.role)}</p>
-      <p class="contact">${esc(C.email)} | WhatsApp ${esc(C.whatsappDisplay)} | ${esc(C.linkedin.replace(/^https?:\/\/(www\.)?/, ""))} | ${esc(t.contact.location)}</p>
-    </div>
-  </header>
-  <div class="cols">
-    <div class="side">
-      <section><h3>${L.tools}</h3><div class="chips">${C.tools.map((x) => `<span>${esc(x.label)}</span>`).join("")}</div></section>
-      <section><h3>${L.domains}</h3><ul>${L.domainList.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></section>
-      <section><h3>${L.education}</h3>${edu}</section>
-      <section><h3>${L.languages}</h3><p>${t.about.languages.map(esc).join(", ")}</p></section>
-    </div>
-    <div>
-      <section><h3>${L.profile}</h3><p>${esc(t.about.p1)}</p><p>${esc(t.about.p2)}</p></section>
-      <section><h3>${L.experience}</h3>${exp}</section>
-      <section><h3>${L.projects}</h3>${projects}</section>
-    </div>
-  </div>
+  <h1>${esc(C.name)}</h1>
+  <p class="role">${esc(t.hero.role)}</p>
+  <p class="contact">${[esc(C.email), esc(C.whatsappDisplay), esc(C.linkedin.replace(/^https?:\/\/(www\.)?/, "")), esc(t.contact.location)].concat(site ? [`${L.portfolio} : ${esc(site)}`] : []).map((x) => `<span>${x}</span>`).join(" | ")}</p>
+
+  <h2>${L.experience}</h2>${exp}
+
+  <h2>${L.projects}</h2>${projects}
+
+  <h2>${L.education}</h2>${edu}
+
+  <h2>${L.other}</h2>
+  <ul class="other">
+    <li><b>${L.tools} :</b> ${esc(C.tools.map((x) => x.label).join(", "))}</li>
+    <li><b>${L.domains} :</b> ${esc(L.domainList)}</li>
+    <li><b>${L.languages} :</b> ${esc(L.langList)}</li>
+  </ul>
 </body></html>`;
 }
 
 for (const lang of ["fr", "en"]) {
+  let html = build(lang);
+  // En anglais, pas d'espace avant les deux-points
+  if (lang === "en") html = html.replace(/ :<\/b>/g, ":</b>").replace(/ : /g, ": ");
   const out = path.join(__dirname, `cv-${lang}.html`);
-  fs.writeFileSync(out, build(lang), "utf8");
+  fs.writeFileSync(out, html, "utf8");
   console.log("écrit", out);
 }
