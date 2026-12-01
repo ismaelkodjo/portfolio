@@ -188,6 +188,13 @@
       : '<div class="media-placeholder">' + icon("image") + "<span>" + esc(t("projects.screenshotSoon")) + "</span></div>";
   }
 
+  // Bouton « Explorer le projet » (seulement si le projet a un bloc viewer dans config.js)
+  function exploreButton(p) {
+    if (!p.viewer) return "";
+    return '<button type="button" class="btn btn-dark btn-sm" data-explore="' + esc(p.id) + '">' +
+      icon("explore") + "<span>" + esc(t("viewer.explore")) + "</span></button>";
+  }
+
   function badgesHtml(tools) {
     return '<ul class="chips">' + tools.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
   }
@@ -206,7 +213,8 @@
           '<p class="project-short">' + esc(text.short) + "</p>" +
           badgesHtml(p.tools) +
           '<div class="project-actions">' +
-            linkButton(p.demo, t("projects.demo"), "out", "btn-dark btn-sm") +
+            exploreButton(p) +
+            linkButton(p.demo, t("projects.demo"), "out", (p.viewer ? "btn-light" : "btn-dark") + " btn-sm") +
             linkButton(p.code, t("projects.code"), "code", "btn-light btn-sm") +
           "</div></div></article>";
     }).join("");
@@ -274,7 +282,8 @@
       "</ol>" +
       '<p class="mini-title">' + esc(t("projects.tools")) + "</p>" + badgesHtml(p.tools) +
       '<div class="project-actions">' +
-        linkButton(p.demo, t("projects.demo"), "out", "btn-dark btn-sm") +
+        exploreButton(p) +
+        linkButton(p.demo, t("projects.demo"), "out", (p.viewer ? "btn-light" : "btn-dark") + " btn-sm") +
         linkButton(p.code, t("projects.code"), "code", "btn-light btn-sm") +
       "</div>";
   }
@@ -323,6 +332,48 @@
   document.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-project]");
     if (btn) openModal(btn.dataset.project);
+  });
+
+  /* Visualiseur interactif (js/project-viewer.js)
+     La présentation du projet s'affiche à gauche, l'application à droite. */
+  var viewer = window.ProjectViewer && $("#project-explorer") ? window.ProjectViewer.create({
+    mount: $("#project-explorer"),
+    t: t,
+    esc: esc,
+    icon: icon,
+    resolveUrl: asset,
+    text: function (p) { return t("projects.items." + p.id); },
+    renderInfo: function (p) {
+      var text = t("projects.items." + p.id);
+      return '<div class="glass explorer-card">' +
+        '<p class="eyebrow">' + esc(text.type) + "</p>" +
+        "<h3>" + esc(text.title) + "</h3>" +
+        '<p class="project-short">' + esc(text.short) + "</p>" +
+        '<ol class="psr psr-compact">' +
+          "<li><h4>" + esc(t("projects.problem")) + "</h4><p>" + esc(text.problem) + "</p></li>" +
+          "<li><h4>" + esc(t("projects.solution")) + "</h4><p>" + esc(text.solution) + "</p></li>" +
+          "<li><h4>" + esc(t("projects.result")) + "</h4><p>" + esc(text.result) + "</p></li>" +
+        "</ol>" +
+        badgesHtml(p.tools) +
+        '<div class="project-actions">' +
+          linkButton(p.demo, t("projects.demo"), "out", "btn-light btn-sm") +
+          linkButton(p.code, t("projects.code"), "code", "btn-light btn-sm") +
+        "</div></div>";
+    }
+  }) : null;
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-explore]");
+    if (!btn || !viewer) return;
+    var p = CONFIG.projects.filter(function (x) { return x.id === btn.dataset.explore; })[0];
+    if (!p) return;
+    // Depuis la fenêtre de détail, on la ferme et on revient au bouton de la carte
+    var trigger = btn;
+    if (modal.open) {
+      closeModal();
+      trigger = $('#projects-list [data-explore="' + p.id + '"]') || btn;
+    }
+    viewer.open(p, t("projects.items." + p.id).title, trigger);
   });
 
   /* Changement de langue */

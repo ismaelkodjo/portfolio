@@ -16,7 +16,7 @@ Puis ouvrir http://localhost:8090
 |---|---|
 | Nom, email, WhatsApp, LinkedIn, GitHub, photo | `js/config.js`, en haut du fichier |
 | Liste des logiciels affichés | `js/config.js`, partie `tools` |
-| Projets : liens, statut, captures, badges | `js/config.js`, partie `projects` |
+| Projets : liens, statut, captures, badges, visualiseur | `js/config.js`, partie `projects` |
 | Tous les textes en français et en anglais | `js/translations.js`, bloc `fr` puis bloc `en` |
 | Textes des projets (problème, solution, résultat) | `js/translations.js`, partie `projects.items` |
 | Formulaire de contact (Formspree) | `js/config.js`, ligne `formspreeEndpoint` |
@@ -31,6 +31,35 @@ Puis ouvrir http://localhost:8090
 1. Dans `js/config.js`, ajoutez un bloc dans `projects` avec un nouvel `id`, par exemple `"vaccination"`.
 2. Dans `js/translations.js`, ajoutez `projects.items.vaccination` dans `fr` et dans `en`, avec les mêmes champs que les autres projets.
 3. Placez la capture d'écran dans `assets/img/projects/` (format WebP, environ 800 px de large).
+
+## Visualiseur interactif (« Explorer le projet »)
+
+Le bouton « Explorer le projet » ouvre l'application ou le tableau de bord directement dans le portfolio :
+présentation du projet à gauche (environ 40 %), application à droite (environ 60 %), l'une sous l'autre
+sur tablette et téléphone. Barre d'outils : disponibilité, Actualiser, Plein écran, Fermer.
+
+Le composant est dans `js/project-viewer.js`. Pour ajouter un tableau de bord, il suffit d'ajouter un bloc
+`viewer` au projet dans `js/config.js` :
+
+```
+viewer: {
+  type: "iframe",        // "iframe", "powerbi" ou "internal"
+  url: "https://...",    // adresse affichée dans le visualiseur
+  online: true,          // false : la démo est signalée indisponible
+  embeddable: true       // false : l'hébergeur interdit l'affichage dans un autre site
+}
+```
+
+- `iframe` : application web hébergée ailleurs (GitHub Pages, Django, Streamlit...).
+- `powerbi` : URL d'intégration sécurisée de Power BI (`https://app.powerbi.com/...`). Aucun jeton ni secret
+  dans le code du site. N'utilisez pas « Publier sur le web » pour des données privées.
+- `internal` : page hébergée avec le portfolio (chemin relatif, par exemple `demos/mon-outil/`).
+
+L'application est chargée seulement au clic, une seule à la fois, dans un bac à sable (`sandbox`) aux droits
+limités. Elle est supprimée à la fermeture. Si l'hébergeur interdit l'affichage dans un autre site, mettez
+`embeddable: false` : le visualiseur l'explique et propose « Ouvrir dans un nouvel onglet ». C'est le cas des
+applications hébergées sur Streamlit Cloud : l'application paludisme utilise donc sa version GitHub Pages (stlite),
+qui s'affiche dans le visualiseur. Pour une application lente à démarrer, ajoutez `timeout` (en millisecondes).
 
 ## Mettre à jour le CV
 

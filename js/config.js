@@ -64,7 +64,20 @@ window.SITE_CONFIG = {
      - image  : capture d'écran (laisser "" pour un emplacement vide)
      - code   : lien GitHub (laisser "" et le bouton sera désactivé)
      - demo   : lien de la démo (laisser "" et le bouton sera désactivé)
-     - tools  : badges affichés sur la carte */
+     - tools  : badges affichés sur la carte
+     - viewer : visualisation interactive dans le portfolio (bouton « Explorer le projet »).
+                Sans bloc viewer, le bouton n'apparaît pas.
+         type       : "iframe"   application web hébergée ailleurs (Streamlit, GitHub Pages, Django...)
+                      "powerbi"  rapport Power BI : URL d'intégration sécurisée uniquement
+                                 (jamais de jeton ni de secret ici ; pas de « Publier sur le web »
+                                 pour des données privées)
+                      "internal" page hébergée avec ce portfolio (chemin relatif, ex. "demos/outil/")
+         url        : adresse à afficher dans le visualiseur
+         online     : false pour signaler la démo comme indisponible (rien n'est chargé)
+         embeddable : false si l'hébergeur interdit l'affichage dans un autre site :
+                      le visualiseur explique pourquoi et propose « Ouvrir dans un nouvel onglet »
+         sandbox    : (facultatif) remplace les droits par défaut de l'iframe, voir js/project-viewer.js
+         timeout    : (facultatif) délai en millisecondes avant le message « chargement long » (20 s par défaut) */
   projects: [
     {
       id: "maternal",
@@ -72,6 +85,12 @@ window.SITE_CONFIG = {
       image: "assets/img/projects/sante-maternelle.webp",
       code: "https://github.com/ismaelkodjo/dashboard-sante-maternelle",
       demo: "https://ismaelkodjo.github.io/dashboard-sante-maternelle/",
+      viewer: {
+        type: "iframe",
+        url: "https://ismaelkodjo.github.io/dashboard-sante-maternelle/",
+        online: true,
+        embeddable: true
+      },
       tools: ["Excel", "Python", "KoboToolbox"]
     },
     {
@@ -79,7 +98,16 @@ window.SITE_CONFIG = {
       status: "live",
       image: "assets/img/projects/paludisme.webp",
       code: "https://github.com/ismaelkodjo/surveillance-paludisme",
-      demo: "https://surveillance-paludisme-kgzvndua6ydwth8dxec4uc.streamlit.app/",
+      demo: "https://ismaelkodjo.github.io/surveillance-paludisme/",
+      viewer: {
+        type: "iframe",
+        // Version GitHub Pages : Streamlit tourne dans le navigateur (stlite), sans serveur.
+        url: "https://ismaelkodjo.github.io/surveillance-paludisme/",
+        online: true,
+        embeddable: true,
+        // Python se charge dans le navigateur : on laisse jusqu'à 2 minutes avant d'avertir
+        timeout: 120000
+      },
       tools: ["Python", "Streamlit", "Plotly"]
     },
     {
@@ -88,6 +116,12 @@ window.SITE_CONFIG = {
       image: "assets/img/projects/pev.webp",
       code: "https://github.com/ismaelkodjo/dashboard-vaccination-pev",
       demo: "https://ismaelkodjo.github.io/dashboard-vaccination-pev/",
+      viewer: {
+        type: "iframe",
+        url: "https://ismaelkodjo.github.io/dashboard-vaccination-pev/",
+        online: true,
+        embeddable: true
+      },
       tools: ["Power BI", "DAX", "Power Query", "Python", "KoboToolbox"]
     },
     {

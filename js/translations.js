@@ -205,6 +205,7 @@ window.TRANSLATIONS = {
         malaria: {
           title: "Surveillance du paludisme",
           type: "Application web Python",
+          viewerLoading: "Python et les données se chargent directement dans votre navigateur : le premier affichage peut prendre une à deux minutes.",
           short:
             "Une application Streamlit qui suit 22 000 consultations pour fièvre dans six districts, à partir d'un export KoboToolbox (données fictives).",
           problem:
@@ -251,6 +252,32 @@ window.TRANSLATIONS = {
             "Le but est d'avoir un rapport prêt en quelques minutes, toujours au même format, et plus de temps pour analyser les chiffres."
         }
       }
+    },
+
+    /* Visualiseur interactif (bouton « Explorer le projet ») */
+    viewer: {
+      explore: "Explorer le projet",
+      region: "Visualisation interactive",
+      frameTitle: "Démonstration interactive",
+      online: "En ligne",
+      offline: "Indisponible",
+      refresh: "Actualiser",
+      fullscreen: "Plein écran",
+      exitFullscreen: "Quitter le plein écran",
+      close: "Fermer le visualiseur",
+      loading: "Chargement du tableau de bord...",
+      slow: "Le chargement prend plus de temps que prévu. Vous pouvez réessayer ou ouvrir la démo dans un nouvel onglet.",
+      retry: "Réessayer",
+      dismiss: "Masquer ce message",
+      openNewTab: "Ouvrir dans un nouvel onglet",
+      blockedTitle: "Cette application ne peut pas s'afficher ici",
+      blockedText: "Son hébergeur interdit l'affichage à l'intérieur d'un autre site. Vous pouvez l'ouvrir dans un nouvel onglet.",
+      offlineTitle: "Démo momentanément indisponible",
+      offlineText: "Cette démonstration n'est pas accessible pour le moment. Revenez un peu plus tard.",
+      configTitle: "Démo non configurée",
+      configText: "L'adresse de cette démonstration est manquante ou n'est pas autorisée.",
+      errorTitle: "La démo n'a pas pu être chargée",
+      errorText: "Vérifiez votre connexion puis réessayez."
     },
 
     method: {
@@ -611,6 +638,7 @@ window.TRANSLATIONS = {
         malaria: {
           title: "Malaria surveillance",
           type: "Python web app",
+          viewerLoading: "Python and the data load directly in your browser, so the first display can take one to two minutes.",
           short:
             "A Streamlit app tracking 22,000 fever consultations across six districts, built from a KoboToolbox export (fictitious data).",
           problem:
@@ -652,6 +680,31 @@ window.TRANSLATIONS = {
           result: "The aim is a report ready in minutes, always in the same format, with more time left to look at the numbers."
         }
       }
+    },
+
+    viewer: {
+      explore: "Explore the project",
+      region: "Interactive viewer",
+      frameTitle: "Interactive demo",
+      online: "Online",
+      offline: "Unavailable",
+      refresh: "Reload",
+      fullscreen: "Full screen",
+      exitFullscreen: "Exit full screen",
+      close: "Close the viewer",
+      loading: "Loading the dashboard...",
+      slow: "Loading is taking longer than expected. You can try again or open the demo in a new tab.",
+      retry: "Try again",
+      dismiss: "Hide this message",
+      openNewTab: "Open in a new tab",
+      blockedTitle: "This app can't be displayed here",
+      blockedText: "Its host doesn't allow it to be shown inside another website. You can open it in a new tab.",
+      offlineTitle: "Demo temporarily unavailable",
+      offlineText: "This demo can't be reached right now. Please check back a little later.",
+      configTitle: "Demo not set up",
+      configText: "The address of this demo is missing or not allowed.",
+      errorTitle: "The demo couldn't be loaded",
+      errorText: "Check your connection and try again."
     },
 
     method: {
