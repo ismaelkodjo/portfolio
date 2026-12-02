@@ -1,17 +1,7 @@
 /*
-   Visualiseur interactif des projets (bouton « Explorer le projet »)
-   ---------------------------------------------------------------
-   Composant réutilisable, sans dépendance. Il affiche une application
-   ou un tableau de bord dans le portfolio, à côté de sa présentation.
-
-   - Un seul visualiseur ouvert à la fois : l'iframe n'est créée qu'au clic
-     et elle est supprimée à la fermeture (rien ne tourne en arrière-plan).
-   - Barre d'outils : nom, disponibilité, actualiser, plein écran, fermer.
-   - Chargement : indicateur, délai d'attente, bouton Réessayer.
-   - Sécurité : iframe en bac à sable (sandbox) avec des droits limités,
-     aucun jeton dans le code, aucun contournement des refus d'intégration.
-
-   Les projets se configurent dans js/config.js (bloc viewer de chaque projet).
+   Visualiseur des projets (bouton « Explorer le projet »).
+   L'iframe est créée au clic et supprimée à la fermeture.
+   Réglages de chaque projet : bloc viewer dans js/config.js.
 */
 (function () {
   "use strict";

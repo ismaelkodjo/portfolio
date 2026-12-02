@@ -121,6 +121,11 @@
     $all("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
     $all("[data-i18n-placeholder]").forEach(function (el) { el.placeholder = t(el.dataset.i18nPlaceholder); });
     $all("[data-i18n-alt]").forEach(function (el) { el.alt = t(el.dataset.i18nAlt); });
+    $all("[data-i18n-facts]").forEach(function (el) {
+      el.innerHTML = t(el.dataset.i18nFacts).map(function (f) {
+        return "<li><strong>" + esc(f.value) + "</strong><span>" + esc(f.label) + "</span></li>";
+      }).join("");
+    });
     $all("[data-i18n-list]").forEach(function (el) {
       el.innerHTML = t(el.dataset.i18nList).map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("");
     });
@@ -200,11 +205,13 @@
   }
 
   function renderProjects() {
-    $("#projects-list").innerHTML = CONFIG.projects.filter(function (p) { return !p.hidden; }).map(function (p) {
+    $("#projects-list").innerHTML = CONFIG.projects.filter(function (p) { return !p.hidden; }).map(function (p, i) {
       var text = t("projects.items." + p.id);
       if (!text) return "";
+      // Légende façon figure de rapport : « Fig. 01 »
+      var fig = '<span class="fig-label" aria-hidden="true">Fig. ' + (i + 1 < 10 ? "0" : "") + (i + 1) + "</span>";
       return '<article class="project reveal">' +
-        '<div class="project-media">' + mediaHtml(p, text) +
+        '<div class="project-media">' + mediaHtml(p, text) + fig +
           '<span class="status status-' + p.status + '">' + esc(t("projects.status." + p.status)) + "</span></div>" +
         '<div class="project-body glass">' +
           '<div class="project-top"><div><h3>' + esc(text.title) + '</h3><p class="project-type">' + esc(text.type) + "</p></div>" +
@@ -469,15 +476,8 @@
     statusEl.className = "form-status" + (type ? " " + type : "");
   }
 
-  /* Anti-spam
-     Plusieurs protections invisibles pour les visiteurs :
-     1. champ piège caché (_gotcha) : un robot le remplit, un humain ne le voit pas ;
-     2. délai minimum : un envoi moins de 4 secondes après l'arrivée sur la page est refusé ;
-     3. interaction réelle : il faut avoir tapé au clavier ou touché l'écran dans le formulaire ;
-     4. contenu : pas plus de 2 liens, pas de code HTML, pas de lien dans le nom ;
-     5. limite d'envoi : 1 message par minute et 5 par jour depuis le même navigateur ;
-     6. pas de double envoi du même message.
-     Quand un robot est détecté (1, 2 ou 3), on affiche un faux succès pour ne pas l'aider. */
+  /* Anti-spam : champ piège, délai minimum, saisie réelle, liens limités,
+     un message par minute et cinq par jour. Un robot repéré voit un faux succès. */
   var ANTISPAM = {
     minSeconds: 4,
     maxLinks: 2,

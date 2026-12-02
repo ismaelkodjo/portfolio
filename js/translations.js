@@ -48,6 +48,11 @@ window.TRANSLATIONS = {
       ctaContact: "Me contacter",
       cv: "Télécharger mon CV",
       toolsLabel: "Mes outils de travail",
+      facts: [
+        { value: "2016", label: "Infirmier sur le terrain" },
+        { value: "3", label: "Tableaux de bord en ligne" },
+        { value: "FR / EN", label: "Missions en français et en anglais" }
+      ],
       photoAlt: "Portrait de Nanliebe SAKPANI",
       sinceValue: "2016",
       sinceLabel: "Dans la santé depuis",
@@ -143,22 +148,22 @@ window.TRANSLATIONS = {
         {
           icon: "dashboard",
           title: "Tableaux de bord de suivi",
-          text: "Fréquentation, consultations et pathologies suivies mois après mois, dans un tableau simple à lire."
+          text: "Je regroupe la fréquentation, les consultations et les pathologies du mois dans un tableau que toute l'équipe peut lire."
         },
         {
           icon: "pill",
           title: "Stocks de médicaments",
-          text: "Suivi des entrées et sorties, alertes avant rupture et calcul des quantités à commander."
+          text: "Je mets en place le suivi des entrées et des sorties, avec une alerte avant la rupture et les quantités à commander."
         },
         {
           icon: "form",
           title: "Collecte de données",
-          text: "Formulaires KoboToolbox et fiches de saisie pensés pour le terrain, utilisables hors connexion."
+          text: "Je prépare des formulaires KoboToolbox et des fiches de saisie que les agents remplissent sur place, même sans réseau."
         },
         {
           icon: "report",
           title: "Rapports automatisés",
-          text: "Vos rapports mensuels et trimestriels produits en quelques clics, au format demandé par le district."
+          text: "Vos rapports mensuels et trimestriels sortent en quelques clics, dans le format que demande le district."
         },
         {
           icon: "training",
@@ -218,13 +223,13 @@ window.TRANSLATIONS = {
           title: "Couverture vaccinale (PEV)",
           type: "Tableau de bord Power BI",
           short:
-            "Un rapport Power BI qui montre où se trouvent les enfants non vaccinés et pourquoi, à partir d'une enquête KoboToolbox sur 6\u00a0000 enfants (données fictives).",
+            "Un tableau de bord Power BI sur la couverture vaccinale et l'équité, construit à partir d'une enquête KoboToolbox auprès de 6 000 enfants de 0 à 23 mois (données fictives).",
           problem:
-            "Les données de l'enquête vaccinale arrivent brutes : doublons de synchronisation, noms de districts écrits de 24 façons, âges et distances impossibles. Il est difficile de voir quels districts décrochent et pour quelles raisons.",
+            "L'export brut de KoboToolbox contient des doublons, des noms de districts écrits de 24 façons, des âges et des distances impossibles. Il est difficile de voir quels districts décrochent et quels enfants restent sans vaccin.",
           solution:
-            "Les données sont nettoyées en Python avec un journal des corrections. Power Query construit un modèle en étoile et 30 mesures DAX suivent les définitions de l'OMS : enfants zéro dose, taux d'abandon, classification RED/REC et analyse d'équité.",
+            "Les données sont nettoyées en Python, avec un journal de chaque correction. Power Query construit un modèle en étoile et 30 mesures DAX suivent les définitions de l'OMS : couverture par antigène, enfants zéro dose, taux d'abandon et classification RED/REC.",
           result:
-            "Le rapport classe les six districts selon la méthode RED et fait ressortir les inégalités, par exemple 30,4 % d'enfants zéro dose quand la mère est sans instruction contre 12,7 % avec un niveau supérieur. 44 contrôles confirment les chiffres. Une version web interactive reprend les pages du rapport."
+            "Le rapport montre que 23,1 % des enfants de 12 à 23 mois n'ont reçu aucune dose de Penta1 et que trois districts sur six sont prioritaires. La part d'enfants zéro dose passe de 12,7 % à 30,4 % selon le niveau d'instruction de la mère. Une version web interactive reprend le rapport, et 44 contrôles confirment chaque chiffre."
         },
         opendata: {
           title: "Données ouvertes de santé",
@@ -236,7 +241,7 @@ window.TRANSLATIONS = {
           solution:
             "Un projet reproductible en R ou Python qui importe et nettoie les données, compare les pays et les années, puis présente des graphiques commentés.",
           result:
-            "Le but est une analyse claire et documentée, utilisable pour un plaidoyer ou un rapport de programme."
+            "J'en tirerai une analyse documentée, réutilisable pour un plaidoyer ou un rapport de programme."
         },
         report: {
           title: "Rapport mensuel en un clic",
@@ -248,7 +253,7 @@ window.TRANSLATIONS = {
           solution:
             "Un modèle de rapport Word ou PDF rempli automatiquement en Python ou R, avec les tableaux et graphiques du mois.",
           result:
-            "Le but est d'avoir un rapport prêt en quelques minutes, toujours au même format, et plus de temps pour analyser les chiffres."
+            "Le rapport sera prêt en quelques minutes, toujours dans le même format, et l'équipe gardera son temps pour lire les chiffres."
         }
       }
     },
@@ -315,7 +320,7 @@ window.TRANSLATIONS = {
         {
           icon: "lock",
           title: "Confidentialité",
-          text: "Vos données restent les vôtres. Je ne les partage pas et je ne les réutilise pas pour un autre projet."
+          text: "Vos données vous appartiennent. Je ne les transmets à personne et je ne m'en sers pour aucun autre projet."
         },
         {
           icon: "mask",
@@ -359,7 +364,7 @@ window.TRANSLATIONS = {
     /* Section "Travailler ensemble" : les trois types de missions */
     offers: {
       eyebrow: "Travailler ensemble",
-      title: "Trois façons de travailler ensemble",
+      title: "Trois formules de mission",
       intro:
         "Chaque mission commence par un premier échange gratuit pour comprendre votre besoin. Je vous envoie ensuite un devis détaillé.",
       items: [
@@ -367,14 +372,14 @@ window.TRANSLATIONS = {
           icon: "form",
           tag: "Pour faire le point",
           title: "Diagnostic de vos données",
-          text: "J'examine vos registres, vos fichiers et vos rapports, puis je vous remets une note claire sur ce qui fonctionne et ce qui bloque.",
+          text: "J'examine vos registres, vos fichiers et vos rapports, puis je vous remets une note sur ce qui fonctionne et ce qui bloque.",
           points: ["Revue de vos outils de collecte", "Contrôle de la qualité des données", "Recommandations classées par priorité"]
         },
         {
           icon: "dashboard",
           tag: "Pour suivre vos activités",
           title: "Outil sur mesure",
-          text: "Je construis le tableau de bord, le suivi des stocks ou le rapport automatisé dont votre équipe a besoin au quotidien.",
+          text: "Je construis le tableau de bord, le suivi des stocks ou le rapport automatisé dont votre équipe se sert chaque semaine.",
           points: ["Outil testé sur vos propres données", "Guide d'utilisation", "Ajustements après la livraison"]
         },
         {
@@ -482,6 +487,11 @@ window.TRANSLATIONS = {
       ctaContact: "Contact me",
       cv: "Download my CV",
       toolsLabel: "Tools I work with",
+      facts: [
+        { value: "2016", label: "Nurse in the field" },
+        { value: "3", label: "Live dashboards" },
+        { value: "FR / EN", label: "Projects in French and English" }
+      ],
       photoAlt: "Portrait of Nanliebe SAKPANI",
       sinceValue: "2016",
       sinceLabel: "In healthcare since",
@@ -575,22 +585,22 @@ window.TRANSLATIONS = {
         {
           icon: "dashboard",
           title: "Monitoring dashboards",
-          text: "Attendance, consultations and conditions tracked month by month, in a dashboard that's easy to read."
+          text: "I bring the month's attendance, consultations and conditions together in one table the whole team can read."
         },
         {
           icon: "pill",
           title: "Medicine stock",
-          text: "Track what comes in and goes out, get warned before a stock-out and know how much to order."
+          text: "I set up tracking of what comes in and goes out, with a warning before a stock-out and the quantities to order."
         },
         {
           icon: "form",
           title: "Data collection",
-          text: "KoboToolbox forms and data entry sheets designed for field work, and usable offline."
+          text: "I prepare KoboToolbox forms and data entry sheets that health workers fill in on site, even without a network."
         },
         {
           icon: "report",
           title: "Automated reports",
-          text: "Monthly and quarterly reports produced in a few clicks, in the format your district asks for."
+          text: "Your monthly and quarterly reports come out in a few clicks, in the format your district asks for."
         },
         {
           icon: "training",
@@ -650,13 +660,13 @@ window.TRANSLATIONS = {
           title: "Immunization coverage (EPI)",
           type: "Power BI dashboard",
           short:
-            "A Power BI report showing where unvaccinated children are and why, built from a KoboToolbox survey of 6,000 children (fictitious data).",
+            "A Power BI dashboard on immunization coverage and equity, built from a KoboToolbox survey of 6,000 children aged 0 to 23 months (fictitious data).",
           problem:
-            "The immunization survey data arrives raw: sync duplicates, district names spelled 24 different ways, impossible ages and distances. It's hard to see which districts are falling behind and why.",
+            "The raw KoboToolbox export contains duplicates, district names spelled 24 different ways, and impossible ages and distances. It's hard to see which districts are falling behind and which children are being missed.",
           solution:
-            "The data is cleaned in Python with a log of every correction. Power Query builds a star schema, and 30 DAX measures follow WHO definitions: zero-dose children, dropout rates, RED/REC classification and equity analysis.",
+            "The data is cleaned in Python with a log of every correction. Power Query builds a star schema, and 30 DAX measures follow WHO definitions: coverage by antigen, zero-dose children, dropout rates and the RED/REC classification.",
           result:
-            "The report ranks the six districts using the RED approach and brings out inequalities, such as 30.4% zero-dose children when the mother has no schooling versus 12.7% with higher education. 44 checks confirm the figures. An interactive web version reproduces the report pages."
+            "The report shows that 23.1% of children aged 12 to 23 months never received a first dose of Penta, and that three of the six districts are priorities. The share of zero-dose children ranges from 12.7% to 30.4% depending on the mother's education. An interactive web version mirrors the report, and 44 checks confirm every figure."
         },
         opendata: {
           title: "Public health open data",
@@ -665,7 +675,7 @@ window.TRANSLATIONS = {
           problem: "WHO and DHS data is rich but scattered, and rarely used at the local level.",
           solution:
             "A reproducible R or Python project that imports and cleans the data, compares countries and years, and presents annotated charts.",
-          result: "The aim is a clear, documented analysis that can support advocacy work or a program report."
+          result: "It will produce a documented analysis that can feed advocacy work or a program report."
         },
         report: {
           title: "One-click monthly report",
@@ -675,7 +685,7 @@ window.TRANSLATIONS = {
             "Every month, the report is rebuilt by hand. Figures get copied over, the layout redone, everything checked again. It's slow, and mistakes slip through.",
           solution:
             "A Word or PDF report template filled in automatically with Python or R, including the month's tables and charts.",
-          result: "The aim is a report ready in minutes, always in the same format, with more time left to look at the numbers."
+          result: "The report will be ready in minutes, always in the same format, leaving the team time to read the numbers."
         }
       }
     },
@@ -740,7 +750,7 @@ window.TRANSLATIONS = {
         {
           icon: "lock",
           title: "Confidentiality",
-          text: "Your data stays yours. I don't share it, and I don't reuse it for other projects."
+          text: "Your data belongs to you. I don't pass it on to anyone or use it for any other project."
         },
         {
           icon: "mask",
@@ -783,7 +793,7 @@ window.TRANSLATIONS = {
 
     offers: {
       eyebrow: "Working together",
-      title: "Three ways to work together",
+      title: "Three kinds of projects",
       intro:
         "Every project starts with a free first conversation to understand what you need. I then send you a detailed quote.",
       items: [
@@ -791,14 +801,14 @@ window.TRANSLATIONS = {
           icon: "form",
           tag: "To take stock",
           title: "Data review",
-          text: "I go through your registers, files and reports, then give you a clear note on what works and what's holding you back.",
+          text: "I go through your registers, files and reports, then give you a short note on what works and what's holding you back.",
           points: ["Review of your data collection tools", "Data quality check", "Recommendations ranked by priority"]
         },
         {
           icon: "dashboard",
           tag: "To track your activities",
           title: "Custom tool",
-          text: "I build the dashboard, stock tracker or automated report your team needs day to day.",
+          text: "I build the dashboard, stock tracker or automated report your team uses every week.",
           points: ["Tested on your own data", "User guide", "Adjustments after delivery"]
         },
         {
