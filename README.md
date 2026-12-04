@@ -64,6 +64,9 @@ sur GitHub Pages (`/web/`), qui s'ouvre en quelques secondes. Pour une applicati
 
 ## Mettre à jour le CV
 
+Les CV en ligne depuis le 4 décembre 2026 ont été préparés à part : pour les changer, remplacez les deux PDF de
+`assets/cv/` en gardant les mêmes noms. La méthode ci-dessous produit l'ancienne mise en page et les écraserait.
+
 Les CV PDF (`assets/cv/`) sont générés à partir des textes du site (parcours, profil, projets).
 Après une modification dans `js/translations.js` ou `js/config.js` :
 
