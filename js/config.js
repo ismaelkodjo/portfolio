@@ -113,10 +113,11 @@ window.SITE_CONFIG = {
       status: "live",
       image: "assets/img/projects/pev.webp",
       code: "https://github.com/ismaelkodjo/dashboard-vaccination-pev",
-      demo: "https://ismaelkodjo.github.io/dashboard-vaccination-pev/",
+      demo: "https://app.powerbi.com/view?r=eyJrIjoiZjI1Y2MxYTgtNmRmMy00MTVhLWE4Y2YtMmZlYTZlZDFlODFiIiwidCI6IjFlODMyYTBmLTdiNWQtNGRmMC1hMjg5LWMyM2Y4YzU4MmIwYSJ9",
       viewer: {
-        type: "iframe",
-        url: "https://ismaelkodjo.github.io/dashboard-vaccination-pev/",
+        // Rapport Power BI publié sur le web (données fictives uniquement)
+        type: "powerbi",
+        url: "https://app.powerbi.com/view?r=eyJrIjoiZjI1Y2MxYTgtNmRmMy00MTVhLWE4Y2YtMmZlYTZlZDFlODFiIiwidCI6IjFlODMyYTBmLTdiNWQtNGRmMC1hMjg5LWMyM2Y4YzU4MmIwYSJ9",
         online: true,
         embeddable: true
       },
