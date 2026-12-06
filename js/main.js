@@ -166,6 +166,11 @@
       return '<li class="glass"><span class="year">' + esc(x.period) + "</span><div><h4>" + esc(x.title) +
         '</h4><p class="place">' + esc(x.place) + "</p></div></li>";
     }).join("");
+    // Certifications : l'année est facultative
+    $("#journey-certifications").innerHTML = (t("journey.certifications") || []).map(function (x) {
+      return '<li class="glass"><span>' + esc(x.title) + "</span>" +
+        (x.year ? '<span class="cert-year">' + esc(x.year) + "</span>" : "") + "</li>";
+    }).join("");
   }
 
   function renderServices() {

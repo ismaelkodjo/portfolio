@@ -336,6 +336,10 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 
 /* Formation */
 .edu-list { display: grid; gap: 12px; }
+.journey-head-sub { margin-top: 26px; }
+.cert-list { display: grid; gap: 8px; }
+.cert-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 600; color: var(--teal-900); }
+.cert-year { font-weight: 600; font-size: .85rem; color: var(--accent-ink, var(--teal-700)); font-variant-numeric: tabular-nums; }
 .edu-list li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; }
 .year {
   flex-shrink: 0; display: grid; place-items: center; width: 56px; height: 40px; border-radius: 10px;

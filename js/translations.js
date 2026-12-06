@@ -82,6 +82,13 @@ window.TRANSLATIONS = {
       title: "Mon parcours",
       experienceTitle: "Expérience professionnelle",
       educationTitle: "Formation",
+      certificationsTitle: "Certifications",
+      // year peut rester vide
+      certifications: [
+        { title: "DHIS2", year: "" },
+        { title: "KoboToolbox", year: "2024" },
+        { title: "Vaccinologie", year: "2025" }
+      ],
       current: "Poste actuel",
       experience: [
         {
@@ -519,6 +526,12 @@ window.TRANSLATIONS = {
       title: "My background",
       experienceTitle: "Work experience",
       educationTitle: "Education",
+      certificationsTitle: "Certifications",
+      certifications: [
+        { title: "DHIS2", year: "" },
+        { title: "KoboToolbox", year: "2024" },
+        { title: "Vaccinology", year: "2025" }
+      ],
       current: "Current role",
       experience: [
         {
