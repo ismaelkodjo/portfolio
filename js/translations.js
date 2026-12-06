@@ -229,7 +229,7 @@ window.TRANSLATIONS = {
           solution:
             "Les données sont nettoyées en Python, avec un journal de chaque correction. Power Query construit un modèle en étoile et 30 mesures DAX suivent les définitions de l'OMS : couverture par antigène, enfants zéro dose, taux d'abandon et classification RED/REC.",
           result:
-            "Le rapport montre que 23,1 % des enfants de 12 à 23 mois n'ont reçu aucune dose de Penta1 et que trois districts sur six sont prioritaires. La part d'enfants zéro dose passe de 12,7 % à 30,4 % selon le niveau d'instruction de la mère. Une version web interactive reprend le rapport, et 44 contrôles confirment chaque chiffre."
+            "Le rapport montre que 23,1 % des enfants de 12 à 23 mois n'ont reçu aucune dose de Penta1 et que trois districts sur six sont prioritaires. La part d'enfants zéro dose passe de 12,7 % à 30,4 % selon le niveau d'instruction de la mère. Le rapport est publié en ligne sur Power BI, et 44 contrôles confirment chaque chiffre."
         },
         opendata: {
           title: "Données ouvertes de santé",
@@ -666,7 +666,7 @@ window.TRANSLATIONS = {
           solution:
             "The data is cleaned in Python with a log of every correction. Power Query builds a star schema, and 30 DAX measures follow WHO definitions: coverage by antigen, zero-dose children, dropout rates and the RED/REC classification.",
           result:
-            "The report shows that 23.1% of children aged 12 to 23 months never received a first dose of Penta, and that three of the six districts are priorities. The share of zero-dose children ranges from 12.7% to 30.4% depending on the mother's education. An interactive web version mirrors the report, and 44 checks confirm every figure."
+            "The report shows that 23.1% of children aged 12 to 23 months never received a first dose of Penta, and that three of the six districts are priorities. The share of zero-dose children ranges from 12.7% to 30.4% depending on the mother's education. The report is published online with Power BI, and 44 checks confirm every figure."
         },
         opendata: {
           title: "Public health open data",
