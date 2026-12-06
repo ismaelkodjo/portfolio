@@ -64,17 +64,16 @@ sur GitHub Pages (`/web/`), qui s'ouvre en quelques secondes. Pour une applicati
 
 ## Mettre à jour le CV
 
-Les CV en ligne depuis le 4 décembre 2026 ont été préparés à part : pour les changer, remplacez les deux PDF de
-`assets/cv/` en gardant les mêmes noms. La méthode ci-dessous produit l'ancienne mise en page et les écraserait.
-
-Les CV PDF (`assets/cv/`) sont générés à partir des textes du site (parcours, profil, projets).
-Après une modification dans `js/translations.js` ou `js/config.js` :
+Le contenu des deux CV (français et anglais) est dans `tools/cv/build-cv.js`, partie `CV`.
+Après une modification :
 
 ```
 node tools/cv/build-cv.js
 ```
 
-Ouvrez ensuite `tools/cv/cv-fr.html` et `tools/cv/cv-en.html` dans Chrome ou Edge, faites Imprimer, choisissez « Enregistrer au format PDF », sans en-têtes ni pieds de page, et remplacez les fichiers de `assets/cv/`. Supprimez ensuite les deux pages HTML.
+Ouvrez ensuite `tools/cv/cv-fr.html` et `tools/cv/cv-en.html` dans Edge ou Chrome, faites Imprimer, choisissez
+« Enregistrer au format PDF », sans en-têtes ni pieds de page, et remplacez les fichiers de `assets/cv/` en gardant
+les mêmes noms. Vérifiez que chaque CV tient sur une page, puis supprimez les deux pages HTML.
 
 ## Recevoir les messages du formulaire (Formspree)
 
